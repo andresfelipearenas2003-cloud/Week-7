@@ -1,0 +1,89 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        System.out.println("=== OPERACIONES CON VECTORES ===");
+
+        // Scanner
+        Scanner scanner = new Scanner(System.in);
+
+        // Tamaño del vector
+        System.out.print("Ingrese el tamaño del vector: ");
+        int count = scanner.nextInt();
+
+        // Declaración de vectores
+        Double[] vectorA = new Double[count];
+        Double[] vectorB = new Double[count];
+        Double[] vectorSuma = new Double[count];
+        Double[] vectorResta = new Double[count];
+        Double[] vectorMultiplicacion = new Double[count];
+        Double[] vectorDivision = new Double[count];
+
+        int i;
+
+        // Llenar Vector A
+        System.out.println("\nIngrese los valores del Vector A:");
+        for (i = 0; i < count; i++) {
+            System.out.print("A[" + i + "]: ");
+            vectorA[i] = scanner.nextDouble();
+        }
+
+        // Llenar Vector B
+        System.out.println("\nIngrese los valores del Vector B:");
+        for (i = 0; i < count; i++) {
+            System.out.print("B[" + i + "]: ");
+            vectorB[i] = scanner.nextDouble();
+        }
+
+        // Operaciones
+        for (i = 0; i < count; i++) {
+            vectorSuma[i] = vectorA[i] + vectorB[i];
+            vectorResta[i] = vectorA[i] - vectorB[i];
+            vectorMultiplicacion[i] = vectorA[i] * vectorB[i];
+
+            // Validar división por cero
+            if (vectorB[i] != 0) {
+                vectorDivision[i] = vectorA[i] / vectorB[i];
+            } else {
+                vectorDivision[i] = 0.0;
+            }
+        }
+
+        // Mostrar resultados
+        System.out.println("\n=== RESULTADOS ===");
+
+        System.out.println("\nVector A:");
+        for (i = 0; i < count; i++) {
+            System.out.print(vectorA[i] + " | ");
+        }
+
+        System.out.println("\n\nVector B:");
+        for (i = 0; i < count; i++) {
+            System.out.print(vectorB[i] + " | ");
+        }
+
+        System.out.println("\n\nSuma (A + B):");
+        for (i = 0; i < count; i++) {
+            System.out.print(vectorSuma[i] + " | ");
+        }
+
+        System.out.println("\n\nResta (A - B):");
+        for (i = 0; i < count; i++) {
+            System.out.print(vectorResta[i] + " | ");
+        }
+
+        System.out.println("\n\nMultiplicación (A * B):");
+        for (i = 0; i < count; i++) {
+            System.out.print(vectorMultiplicacion[i] + " | ");
+        }
+
+        System.out.println("\n\nDivisión (A / B):");
+        for (i = 0; i < count; i++) {
+            System.out.print(vectorDivision[i] + " | ");
+        }
+
+        scanner.close();
+    }
+}
